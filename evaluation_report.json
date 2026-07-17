@@ -1,0 +1,34 @@
+{
+  "expectation_results": [
+    {
+      "query_id": "q1",
+      "passed": true,
+      "missing_required_phrases": [],
+      "forbidden_phrases_found": []
+    },
+    {
+      "query_id": "q2",
+      "passed": false,
+      "missing_required_phrases": [
+        "cannot retrieve existing passwords"
+      ],
+      "forbidden_phrases_found": []
+    },
+    {
+      "query_id": "q3",
+      "passed": false,
+      "missing_required_phrases": [
+        "exponential backoff"
+      ],
+      "forbidden_phrases_found": []
+    }
+  ],
+  "summary": {
+    "total_queries": 5,
+    "total_expectations": 3,
+    "expectations_passed": 1,
+    "expectations_failed": 2,
+    "citation_coverage": 1.0,
+    "unsupported_claim_rate": 0.0
+  }
+}

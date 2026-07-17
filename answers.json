@@ -1,0 +1,44 @@
+[
+  {
+    "query_id": "q1",
+    "answer": "Reset links expire after 30 minutes. Users can reset their password from the login page by clicking \"Forgot password\".",
+    "citations": [
+      "kb/password_reset.md"
+    ],
+    "confidence": "high"
+  },
+  {
+    "query_id": "q2",
+    "answer": "Support agents cannot view or retrieve existing passwords. Users can reset their password from the login page by clicking \"Forgot password\". The Basic plan includes email support and 5 GB of storage.",
+    "citations": [
+      "kb/password_reset.md",
+      "kb/subscription.md"
+    ],
+    "confidence": "high"
+  },
+  {
+    "query_id": "q3",
+    "answer": "If the limit is exceeded, the API returns HTTP 429. API requests are limited to 100 requests per minute per API token.",
+    "citations": [
+      "kb/api_limits.md"
+    ],
+    "confidence": "high"
+  },
+  {
+    "query_id": "q4",
+    "answer": "Refunds are available within 14 days of the initial purchase unless local law requires otherwise. Reset links expire after 30 minutes.",
+    "citations": [
+      "kb/password_reset.md",
+      "kb/subscription.md"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "query_id": "q5",
+    "answer": "The Pro plan includes priority email support and 100 GB of storage. Plan changes take effect immediately, and prorated billing applies. The Basic plan includes email support and 5 GB of storage.",
+    "citations": [
+      "kb/subscription.md"
+    ],
+    "confidence": "high"
+  }
+]

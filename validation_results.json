@@ -1,0 +1,27 @@
+[
+  {
+    "query_id": "q1",
+    "verdict": "PASS",
+    "reasons": []
+  },
+  {
+    "query_id": "q2",
+    "verdict": "PASS",
+    "reasons": []
+  },
+  {
+    "query_id": "q3",
+    "verdict": "PASS",
+    "reasons": []
+  },
+  {
+    "query_id": "q4",
+    "verdict": "PASS",
+    "reasons": []
+  },
+  {
+    "query_id": "q5",
+    "verdict": "PASS",
+    "reasons": []
+  }
+]
