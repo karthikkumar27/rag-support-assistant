@@ -40,5 +40,11 @@
       "kb/subscription.md"
     ],
     "confidence": "high"
+  },
+  {
+    "query_id": "q6",
+    "answer": "I have insufficient information in the knowledge base to answer this question.",
+    "citations": [],
+    "confidence": "abstain"
   }
 ]

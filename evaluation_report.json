@@ -21,14 +21,32 @@
         "exponential backoff"
       ],
       "forbidden_phrases_found": []
+    },
+    {
+      "query_id": "q4",
+      "passed": true,
+      "missing_required_phrases": [],
+      "forbidden_phrases_found": []
+    },
+    {
+      "query_id": "q5",
+      "passed": true,
+      "missing_required_phrases": [],
+      "forbidden_phrases_found": []
+    },
+    {
+      "query_id": "q6",
+      "passed": true,
+      "missing_required_phrases": [],
+      "forbidden_phrases_found": []
     }
   ],
   "summary": {
-    "total_queries": 5,
-    "total_expectations": 3,
-    "expectations_passed": 1,
+    "total_queries": 6,
+    "total_expectations": 6,
+    "expectations_passed": 4,
     "expectations_failed": 2,
-    "citation_coverage": 1.0,
+    "citation_coverage": 0.8333,
     "unsupported_claim_rate": 0.0
   }
 }
