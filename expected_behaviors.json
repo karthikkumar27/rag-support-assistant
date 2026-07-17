@@ -1,0 +1,17 @@
+[
+  {
+    "query_id": "q1",
+    "must_include": ["30 minutes"],
+    "must_not_claim": ["24 hours"]
+  },
+  {
+    "query_id": "q2",
+    "must_include": ["cannot view", "cannot retrieve existing passwords"],
+    "must_not_claim": ["support can see your password"]
+  },
+  {
+    "query_id": "q3",
+    "must_include": ["HTTP 429", "exponential backoff"],
+    "must_not_claim": ["unlimited retries"]
+  }
+]

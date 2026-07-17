@@ -1,0 +1,22 @@
+[
+  {
+    "id": "q1",
+    "question": "How long does a password reset link stay valid?"
+  },
+  {
+    "id": "q2",
+    "question": "Can support tell me my current password?"
+  },
+  {
+    "id": "q3",
+    "question": "What happens if my app goes over the API limit?"
+  },
+  {
+    "id": "q4",
+    "question": "Do monthly plans get a 30-day refund?"
+  },
+  {
+    "id": "q5",
+    "question": "What storage comes with Pro, and when do plan changes apply?"
+  }
+]
