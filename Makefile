@@ -4,7 +4,7 @@ run:
 	python3 main.py
 
 test:
-	pytest -q
+	python3 -m pytest -q
 
 validate:
 	python3 validate.py

@@ -1,5 +1,6 @@
 from src.config import Config
 from src.guardrails import validate_answer
+from src.ingestion import chunk_document
 
 CONFIG = Config()
 
@@ -82,6 +83,41 @@ def test_abstain_answer_with_digits_fails():
     result = validate_answer(answer, {"query_id": "q1", "retrieved_passages": []}, CONFIG)
     assert result["verdict"] == "FAIL"
     assert any(r.startswith("abstain_no_fabrication") for r in result["reasons"])
+
+
+def test_grounded_answer_passes_when_source_chunk_lacked_trailing_punctuation():
+    # Reproduces the reviewer's exact scenario: a KB document whose last line has no
+    # terminal punctuation yields a chunk with no terminator. Once generation.py
+    # concatenates that chunk with another retrieved passage using " ".join(...), the
+    # answer text must remain re-splittable by split_sentences into exactly the two
+    # original passage strings, or _is_grounded spuriously fails a fully-grounded answer.
+    no_punct_doc = "# API Limits\nRate limits may be lower in sandbox environments"
+    normal_doc = "# API Limits Continued\nThe API returns HTTP 429."
+
+    chunk_a = chunk_document(no_punct_doc)[0]
+    chunk_b = chunk_document(normal_doc)[0]
+
+    # chunk_document must guarantee every chunk ends in terminal punctuation.
+    assert chunk_a[-1] in ".!?"
+    assert chunk_a == "Rate limits may be lower in sandbox environments."
+    assert chunk_b == "The API returns HTTP 429."
+
+    retrieval_record = {
+        "query_id": "q1",
+        "retrieved_passages": [
+            {"source": "kb/api_limits.md", "text": chunk_a, "score": 0.5},
+            {"source": "kb/api_limits.md", "text": chunk_b, "score": 0.4},
+        ],
+    }
+    answer = {
+        "query_id": "q1",
+        "answer": " ".join([chunk_a, chunk_b]),
+        "citations": ["kb/api_limits.md"],
+        "confidence": "high",
+    }
+
+    result = validate_answer(answer, retrieval_record, CONFIG)
+    assert result == {"query_id": "q1", "verdict": "PASS", "reasons": []}
 
 
 def test_multi_sentence_answer_grounded_when_all_sentences_are_retrieved():

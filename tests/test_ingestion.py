@@ -59,6 +59,17 @@ def test_load_kb_returns_chunks_with_source_and_position(tmp_path):
     assert doc_a_chunks[1]["position"] == 1
 
 
+def test_chunk_document_appends_terminal_punctuation_when_missing():
+    text = "# Doc\nFirst sentence has a period.\nSecond sentence has none"
+    chunks = chunk_document(text)
+    assert chunks == [
+        "First sentence has a period.",
+        "Second sentence has none.",
+    ]
+    for chunk in chunks:
+        assert chunk[-1] in ".!?"
+
+
 def test_load_kb_ignores_non_markdown_files(tmp_path):
     (tmp_path / "doc.md").write_text("# Doc\nA sentence.\n", encoding="utf-8")
     (tmp_path / "notes.txt").write_text("Should be ignored for this test.\n", encoding="utf-8")

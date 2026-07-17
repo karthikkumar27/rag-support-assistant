@@ -19,7 +19,13 @@ def chunk_document(text: str) -> list[str]:
         if line.strip() and not HEADING_RE.match(line)
     ]
     body = " ".join(lines)
-    return split_sentences(body)
+    sentences = split_sentences(body)
+    # Guarantee every KB-derived chunk ends in terminal punctuation so that generation's
+    # " ".join(...) of retrieved passages remains re-splittable by split_sentences when
+    # guardrails re-verifies groundedness (see src/guardrails.py::_is_grounded). Without
+    # this, a chunk without a trailing terminator merges with the next passage's text
+    # during re-splitting and matches neither original passage.
+    return [s if s[-1] in ".!?" else s + "." for s in sentences]
 
 
 def load_kb(kb_dir: str) -> list[dict]:
